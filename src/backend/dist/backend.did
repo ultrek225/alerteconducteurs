@@ -1,0 +1,232 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: HttpRequestResult;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type Result__1 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type PublicProfile = 
+ record {
+   brand: text;
+   model: text;
+   name: text;
+   phone: opt text;
+   plate: text;
+ };
+type PublicMessage = 
+ record {
+   body: text;
+   id: nat;
+   sender: MemberId;
+   sentAt: int;
+ };
+type PublicMemberId = text;
+type PaymentStatus = 
+ variant {
+   pending;
+   refused;
+   validated;
+ };
+type PaymentMethod = 
+ variant {
+   card;
+   crypto;
+ };
+type Payment = 
+ record {
+   createdAt: int;
+   id: nat;
+   method: PaymentMethod;
+   status: PaymentStatus;
+   userPrincipal: text;
+   validatedAt: opt int;
+ };
+type MemberSummary = 
+ record {
+   createdAt: int;
+   name: text;
+   plate: text;
+   "principal": principal;
+   status: MemberStatus;
+ };
+type MemberStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+   revoked;
+ };
+type MemberPublic = 
+ record {
+   brand: text;
+   email: text;
+   model: text;
+   name: text;
+   phone: text;
+   phoneVisible: bool;
+   plate: text;
+   "principal": principal;
+   status: MemberStatus;
+ };
+type MemberId = principal;
+type HttpRequestResult = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type HttpHeader = 
+ record {
+   name: text;
+   value: text;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type CryptoInstructions = 
+ record {
+   network: text;
+   note: text;
+   walletAddress: text;
+ };
+type ConversationPreview = 
+ record {
+   counterpart: MemberId;
+   lastMessage: opt PublicMessage;
+   messageCount: nat;
+ };
+type ConversationHistory = 
+ record {
+   counterpart: MemberId;
+   messages: vec PublicMessage;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+service : {
+  __accessControlState: () -> (reserved) query;
+  __approvalState: () -> (reserved) query;
+  __conversations: () -> (reserved) query;
+  __membersByPlate: () -> (reserved) query;
+  __membersByPrincipal: () -> (reserved) query;
+  __messagingState: () -> (reserved) query;
+  __paymentsState: () -> (reserved) query;
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result__1);
+  _internet_identity_sign_in_start: () -> (blob);
+  approveMember: (user: principal) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  /// Initie une session de paiement Stripe pour le chemin carte. Délègue à
+  /// l'extension stripe. L'enregistrement de paiement (method = #card,
+  /// status = #pending) est créé à l'ouverture de la session.
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  declareCardPayment: () -> (Payment);
+  declareCryptoPayment: () -> (Payment);
+  execute: (qJson: text) -> (Result) query;
+  findMemberByPlate: (plate: text) -> (opt MemberPublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getConversationHistory: (counterpart: principal) ->
+   (ConversationHistory) query;
+  getCryptoInstructions: () -> (opt CryptoInstructions) query;
+  getMyMember: () -> (opt MemberPublic) query;
+  getMyMemberStatus: () -> (opt MemberStatus) query;
+  getMyPayment: () -> (opt Payment);
+  getPublicProfile: (memberId: PublicMemberId) -> (opt PublicProfile) query;
+  /// Vérifie le statut de la session Stripe (utilisé par les pages succès/échec).
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  /// Indique si Stripe a été configuré par un admin.
+  isStripeConfigured: () -> (bool) query;
+  listAllMembers: () -> (vec MemberSummary) query;
+  listAllPayments: () -> (vec Payment);
+  listMyConversations: () -> (vec ConversationPreview) query;
+  listPendingMembers: () -> (vec MemberSummary) query;
+  listPendingPayments: () -> (vec Payment);
+  refusePayment: (paymentId: nat) -> (opt Payment);
+  registerMember: (name: text, plate: text, brand: text, model: text, phone:
+   text, email: text) -> ();
+  rejectMember: (user: principal) -> ();
+  revokeMember: (user: principal) -> ();
+  schema: () -> (text) query;
+  sendMessage: (recipient: principal, body: text) -> (PublicMessage);
+  setCryptoInstructions: (instructions: CryptoInstructions) -> ();
+  setPhoneVisibility: (visible: bool) -> ();
+  /// Admin uniquement : configure Stripe (clé secrète + pays autorisés).
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  startConversation: (counterpart: principal) -> (principal);
+  /// Transformation HTTP outcall requise par l'extension stripe.
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  validatePayment: (paymentId: nat) -> (opt Payment);
+}

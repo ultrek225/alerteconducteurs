@@ -1,0 +1,24 @@
+{
+  "overview": "Réseau privé pour conducteurs permettant la mise en contact confidentielle par plaque d'immatriculation, avec tableau de bord QR code et visibilité téléphone d'urgence.",
+  "features": [
+    "Inscription conducteur avec plaque, véhicule, téléphone et email",
+    "Paiement par carte Stripe ou crypto via ENS",
+    "Validation manuelle par l'admin",
+    "Recherche par plaque d'immatriculation",
+    "Messagerie interne bidirectionnelle persistante",
+    "Tableau de bord membre validé avec QR code vers profil public",
+    "Opt-in visibilité du numéro de téléphone pour appels d'urgence",
+    "Profil public accessible sans connexion via QR code",
+    "Accès à la recherche et messagerie pour les utilisateurs non validés",
+    "Console admin avec export CSV"
+  ],
+  "category": "productivity",
+  "tags": [
+    "automotive",
+    "messaging",
+    "qr-code",
+    "member-network",
+    "french"
+  ],
+  "last_updated": "2026-07-13T11:35:19.118Z"
+}

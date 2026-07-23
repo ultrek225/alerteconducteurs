@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Satoshi", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.375rem;
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.42 0.14 240),
+      oklch(0.52 0.13 250)
+    );
+    --transition-smooth: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --background: 0.145 0.014 260;
+    --foreground: 0.95 0.01 260;
+    --card: 0.18 0.014 260;
+    --card-foreground: 0.95 0.01 260;
+    --popover: 0.18 0.014 260;
+    --popover-foreground: 0.95 0.01 260;
+    --primary: 0.42 0.14 240;
+    --primary-foreground: 0.98 0.005 260;
+    --secondary: 0.22 0.012 260;
+    --secondary-foreground: 0.88 0.01 260;
+    --muted: 0.2 0.012 260;
+    --muted-foreground: 0.65 0.012 260;
+    --accent: 0.6 0.15 170;
+    --accent-foreground: 0.12 0.02 170;
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.98 0.005 260;
+    --border: 0.25 0.012 260;
+    --input: 0.22 0.012 260;
+    --ring: 0.42 0.14 240;
+    --sidebar-background: 0.16 0.014 260;
+    --sidebar-foreground: 0.88 0.01 260;
+    --sidebar-primary: 0.42 0.14 240;
+    --sidebar-accent: 0.6 0.15 170;
+    --success: 0.65 0.15 145;
+    --warning: 0.75 0.15 65;
+    --surface-elevated: 0.22 0.014 260;
+    --shadow-elevated: 0 4px 12px 0 oklch(0 0 0 / 0.15);
+    --gradient-accent: linear-gradient(135deg, var(--accent), var(--warning));
+  }
+  .light {
+    --background: 0.98 0.004 260;
+    --foreground: 0.18 0.014 260;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.014 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.014 260;
+    --primary: 0.42 0.14 240;
+    --primary-foreground: 0.98 0.005 260;
+    --secondary: 0.95 0.006 260;
+    --secondary-foreground: 0.25 0.014 260;
+    --muted: 0.95 0.006 260;
+    --muted-foreground: 0.5 0.012 260;
+    --accent: 0.6 0.15 170;
+    --accent-foreground: 0.12 0.02 170;
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.98 0.005 260;
+    --border: 0.9 0.006 260;
+    --input: 0.92 0.006 260;
+    --ring: 0.42 0.14 240;
+    --sidebar-background: 0.97 0.005 260;
+    --sidebar-foreground: 0.25 0.014 260;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .plate {
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  .qr-surface {
+    background: var(--surface-elevated);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-elevated);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .badge-urgence {
+    background: var(--gradient-accent);
+    color: white;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+  }
+  .profile-card {
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+}

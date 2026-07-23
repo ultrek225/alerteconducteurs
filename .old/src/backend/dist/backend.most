@@ -1,0 +1,242 @@
+// Version: 4.0.0
+type AccessControlState__836714403 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__246123559<Principal, UserRole__686137147>
+  };
+type ApprovalStatus__944573617 = {#approved; #pending; #rejected};
+type ConversationsByMember__531552380 =
+  Map__246123559<Principal, List__852723865<Message__1067565714>>;
+type ConversationsByMember__938634798 =
+  Map__246123559<Principal, List__852723865<Message__28510862>>;
+type CryptoInstructions__348028830 = CryptoInstructions__678451955;
+type CryptoInstructions__421510280 =
+  {network : Text; note : Text; walletAddress : Text};
+type CryptoInstructions__678451955 =
+  {network : Text; note : Text; walletAddress : Text};
+type Data__552063367<K, V> = {var count : Nat__93962160; kvs : [var ?(K, V)]};
+type Internal__455405067<K, V> =
+  {children : [var ?Node__279997185<K, V>]; data : Data__552063367<K, V>};
+type Leaf__114713147<K, V> = {data : Data__552063367<K, V>};
+type List__716101829<T> =
+  {
+    var blockIndex : Nat__93962160;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__93962160
+  };
+type List__852723865<T> = List__716101829<T>;
+type Map__190625089<K, V> = Map__719753394<K, V>;
+type Map__246123559<K, V> = Map__190625089<K, V>;
+type Map__719753394<K, V> =
+  {var root : Node__279997185<K, V>; var size : Nat__93962160};
+type MemberId__709872675 = Principal;
+type MemberStatus__803659558 = {#approved; #pending; #rejected; #revoked};
+type Member__276774007 =
+  {
+    brand : Text;
+    createdAt : Int;
+    email : Text;
+    model : Text;
+    name : Text;
+    phone : Text;
+    var phoneVisible : Bool;
+    plate : Text;
+    principal : Principal;
+    var status : MemberStatus__803659558
+  };
+type Member__449568699 =
+  {
+    brand : Text;
+    createdAt : Int;
+    email : Text;
+    model : Text;
+    name : Text;
+    phone : Text;
+    plate : Text;
+    principal : Principal;
+    var status : {#approved; #pending; #rejected; #revoked}
+  };
+type Message__1067565714 = Message__804209456;
+type Message__28510862 =
+  {body : Text; id : Nat; sender : Principal; sentAt : Int};
+type Message__804209456 =
+  {body : Text; id : Nat; sender : MemberId__709872675; sentAt : Int};
+type MessagingState__408025688 = {var nextMessageId : Nat};
+type Nat__920180692 = Nat;
+type Nat__93962160 = Nat__920180692;
+type NewActor__135761729 =
+  {
+    accessControlState : AccessControlState__836714403;
+    approvalState : UserApprovalState__666071610;
+    conversations :
+      Map__246123559<Principal, ConversationsByMember__938634798>;
+    membersByPlate : Map__246123559<Text, Principal>;
+    membersByPrincipal : Map__246123559<Principal, Member__449568699>;
+    messagingState : MessagingState__408025688;
+    paymentsState : PaymentsState__922424670
+  };
+type NewActor__550877143 =
+  {
+    accessControlState : AccessControlState__836714403;
+    approvalState : UserApprovalState__666071610;
+    conversations :
+      Map__246123559<Principal, NewConversationsByMember__208953715>;
+    membersByPlate : Map__246123559<Text, Principal>;
+    membersByPrincipal : Map__246123559<Principal, NewMember__252225097>;
+    messagingState : NewMessagingState__748001782;
+    paymentsState : NewPaymentsState__199447560
+  };
+type NewConversationsByMember__208953715 =
+  Map__246123559<Principal, List__852723865<NewMessage__686369564>>;
+type NewCryptoInstructions__100136113 = OldCryptoInstructions__634744283;
+type NewMember__252225097 =
+  {
+    brand : Text;
+    createdAt : Int;
+    email : Text;
+    model : Text;
+    name : Text;
+    phone : Text;
+    var phoneVisible : Bool;
+    plate : Text;
+    principal : Principal;
+    var status : {#approved; #pending; #rejected; #revoked}
+  };
+type NewMessage__686369564 = OldMessage__28694986;
+type NewMessagingState__748001782 = OldMessagingState__927751964;
+type NewPayment__1008212852 = OldPayment__447452471;
+type NewPaymentsState__199447560 =
+  {
+    var byUser : Map__246123559<Principal, Nat>;
+    var cryptoInstructions : ?NewCryptoInstructions__100136113;
+    var nextId : Nat;
+    var payments : Map__246123559<Nat, NewPayment__1008212852>;
+    var stripeConfig : ?NewStripeConfiguration__925069736
+  };
+type NewStripeConfiguration__925069736 = OldStripeConfiguration__181661670;
+type Node__279997185<K, V> =
+  {#internal : Internal__455405067<K, V>; #leaf : Leaf__114713147<K, V>};
+type OldActor__449080543 =
+  {
+    accessControlState : AccessControlState__836714403;
+    approvalState : UserApprovalState__666071610;
+    conversations :
+      Map__246123559<Principal, OldConversationsByMember__391933231>;
+    membersByPlate : Map__246123559<Text, Principal>;
+    membersByPrincipal : Map__246123559<Principal, OldMember__996615390>;
+    messagingState : OldMessagingState__927751964;
+    paymentsState : OldPaymentsState__937842371
+  };
+type OldActor__576030182 = {};
+type OldConversationsByMember__391933231 =
+  Map__246123559<Principal, List__852723865<OldMessage__28694986>>;
+type OldCryptoInstructions__634744283 =
+  {network : Text; note : Text; walletAddress : Text};
+type OldMember__996615390 =
+  {
+    brand : Text;
+    createdAt : Int;
+    email : Text;
+    model : Text;
+    name : Text;
+    phone : Text;
+    plate : Text;
+    principal : Principal;
+    var status : {#approved; #pending; #rejected; #revoked}
+  };
+type OldMessage__28694986 =
+  {body : Text; id : Nat; sender : Principal; sentAt : Int};
+type OldMessagingState__927751964 = {var nextMessageId : Nat};
+type OldPayment__447452471 =
+  {
+    createdAt : Int;
+    id : Nat;
+    method : {#card; #crypto};
+    status : {#pending; #refused; #validated};
+    userPrincipal : Text;
+    validatedAt : ?Int
+  };
+type OldPaymentsState__937842371 =
+  {
+    var byUser : Map__246123559<Principal, Nat>;
+    var cryptoInstructions : ?OldCryptoInstructions__634744283;
+    var nextId : Nat;
+    var payments : Map__246123559<Nat, OldPayment__447452471>;
+    var stripeConfig : ?OldStripeConfiguration__181661670
+  };
+type OldStripeConfiguration__181661670 =
+  {allowedCountries : [Text]; secretKey : Text};
+type PaymentMethod__536423365 = {#card; #crypto};
+type PaymentStatus__296016569 = {#pending; #refused; #validated};
+type Payment__145997311 =
+  {
+    createdAt : Int;
+    id : Nat;
+    method : {#card; #crypto};
+    status : {#pending; #refused; #validated};
+    userPrincipal : Text;
+    validatedAt : ?Int
+  };
+type Payment__149302498 =
+  {
+    createdAt : Int;
+    id : Nat;
+    method : PaymentMethod__536423365;
+    status : PaymentStatus__296016569;
+    userPrincipal : Text;
+    validatedAt : ?Int
+  };
+type Payment__767405464 = Payment__149302498;
+type PaymentsState__922424670 =
+  {
+    var byUser : Map__246123559<Principal, Nat>;
+    var cryptoInstructions : ?CryptoInstructions__421510280;
+    var nextId : Nat;
+    var payments : Map__246123559<Nat, Payment__145997311>;
+    var stripeConfig : ?StripeConfiguration__936556872
+  };
+type StripeConfiguration__758149893 =
+  {allowedCountries : [Text]; secretKey : Text};
+type StripeConfiguration__914060058 = StripeConfiguration__758149893;
+type StripeConfiguration__936556872 =
+  {allowedCountries : [Text]; secretKey : Text};
+type UserApprovalState__666071610 =
+  {var approvalStatus : Map__246123559<Principal, ApprovalStatus__944573617>};
+type UserRole__686137147 = {#admin; #guest; #user};
+{
+  "20260706_132910" : (_old : OldActor__576030182) -> NewActor__135761729;
+  "20260713_000000" : (old : OldActor__449080543) -> NewActor__550877143
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__246123559<Principal, UserRole__686137147>
+    };
+  stable approvalState :
+    {
+      var approvalStatus :
+        Map__246123559<Principal, ApprovalStatus__944573617>
+    };
+  stable conversations :
+    {
+      var root : Node__279997185<Principal, ConversationsByMember__531552380>;
+      var size : Nat__93962160
+    };
+  stable membersByPlate :
+    {var root : Node__279997185<Text, Principal>; var size : Nat__93962160};
+  stable membersByPrincipal :
+    {
+      var root : Node__279997185<Principal, Member__276774007>;
+      var size : Nat__93962160
+    };
+  stable messagingState : {var nextMessageId : Nat};
+  stable paymentsState :
+    {
+      var byUser : Map__246123559<Principal, Nat>;
+      var cryptoInstructions : ?CryptoInstructions__348028830;
+      var nextId : Nat;
+      var payments : Map__246123559<Nat, Payment__767405464>;
+      var stripeConfig : ?StripeConfiguration__914060058
+    }
+};
